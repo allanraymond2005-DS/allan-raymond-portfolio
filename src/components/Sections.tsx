@@ -27,7 +27,7 @@ function IdCard() {
   const lines = [
     `${PROFILE.role} at BDreamz Global Solutions Pvt Ltd`,
     "B.Tech CSE/Data Science · 7.0 CGPA",
-    "Projects: AI Mock Interview Platform, Airline Reservation System, IT Incident Intelligence",
+    "Projects: AI Mock Interview Platform, Airline Reservation System, DocuMind AI",
     "Certifications: Data Analyst (Besant Technologies), Anthropic Courses",
   ];
   return (
@@ -70,7 +70,7 @@ export function About() {
         <dl className="facts reveal">
           <div><dt>Location</dt><dd>{PROFILE.location}</dd></div>
           <div><dt>Education</dt><dd>B.Tech CSE/Data Science, Kalasalingam Academy of Research and Education (2022 – 2026)</dd></div>
-          <div><dt>Current role</dt><dd>{PROFILE.role}, BDreamz Global Solutions Pvt Ltd (May 2026 – Present)</dd></div>
+          <div><dt>Current role</dt><dd>{PROFILE.role}, BDreamz Global Solutions Pvt Ltd</dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a></dd></div>
         </dl>
       </div>
@@ -176,9 +176,10 @@ export function Certifications() {
         </div>
         <ol className="clist">
           {CERTIFICATIONS.map((c, i) => (
-            <li key={c.id} tabIndex={0} className="reveal">
+            <li key={c.id} tabIndex={c.url ? undefined : 0} className="reveal">
               <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-              <span className="ct">{c.title}</span><span className="ci">{c.issuer}</span><span className="arr" aria-hidden>→</span>
+              <span className="ct">{c.title}</span><span className="ci">{c.issuer}{c.date ? ` · ${c.date}` : ""}</span><span className="arr" aria-hidden>{c.url ? "↗" : "→"}</span>
+              {c.url && <a className="cover" href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`${c.title} — view badge on Credly (opens in a new tab)`} />}
             </li>
           ))}
         </ol>
@@ -213,7 +214,7 @@ export function Experience() {
         {items.map((it) => (
           <div className="stop" key={it.key}>
             <span className="dot" aria-hidden />
-            <p className="mono">{it.period}</p>
+            {it.period && <p className="mono">{it.period}</p>}
             <h3>{it.title}</h3><p>{it.org}</p><p className="muted">{it.note}</p>
             {it.bullets.length > 0 && <ul>{it.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
           </div>
