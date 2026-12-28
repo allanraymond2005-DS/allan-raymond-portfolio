@@ -35,7 +35,7 @@ export interface NavItem {
   label: string;
 }
 
-export type ProjectId = "mock-interview" | "airline" | "incident-intelligence";
+export type ProjectId = "mock-interview" | "airline" | "documind-ai";
 
 export type SkillGroupId =
   | "languages-libraries"
@@ -114,6 +114,10 @@ export interface Certification {
   id: string;
   title: string;
   issuer: string;
+  /** Month and year as shown on the badge/résumé; omitted when unknown. */
+  date?: string;
+  /** Credly profile link; omitted for certificates not issued through Credly. */
+  url?: string;
 }
 
 /* ───────────────────────── Profile ───────────────────────── */
@@ -128,7 +132,7 @@ export const PROFILE: Profile = {
   phoneHref: "tel:9042523546",
   location: "Chennai",
   resumeSummary:
-    "Results-oriented Data Scientist with six months of experience and a strong foundation in Python, SQL, Excel, statistics, and data analysis. Skilled in data cleaning, data preprocessing, exploratory data analysis (EDA), data visualization, KPI reporting, and dashboard development. Familiar with Pandas, NumPy, Matplotlib, Seaborn, and Scikit-learn, with an interest in Machine Learning, predictive analytics, and Generative AI. Passionate about solving real-world business problems through data-driven insights and continuously developing technical skills to build a career in Data Science",
+    "Data Scientist with six months of experience in Python, SQL, and data analysis, and hands-on expertise in Generative AI. Built DocuMind AI, a Retrieval-Augmented Generation (RAG) application combining hybrid search, page-level source citations, and LLM-as-a-Judge evaluation. Skilled across the data workflow, from data cleaning and exploratory data analysis (EDA) to machine learning, Power BI dashboards, and KPI reporting. Focused on turning complex data and documents into reliable, actionable insights.",
   aboutExtra:
     "Based in Chennai, with knowledge of Tamil, English, Hindi, and German.",
   languages: ["Tamil", "English", "Hindi", "German"],
@@ -155,13 +159,16 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "languages-libraries",
     label: "Languages & Libraries",
     skills: [
-      { name: "Python", projects: ["incident-intelligence"], logo: "python" },
-      { name: "Pandas", projects: ["incident-intelligence"], logo: "pandas" },
+      { name: "Python", projects: ["documind-ai"], logo: "python" },
+      { name: "Pandas", projects: [], logo: "pandas" },
       { name: "NumPy", projects: [], logo: "numpy" },
       { name: "Matplotlib", projects: [], logo: "matplotlib" },
       { name: "Seaborn", projects: [] },
-      { name: "Scikit-learn", projects: ["incident-intelligence"], logo: "scikitlearn" },
+      { name: "Scikit-learn", projects: [], logo: "scikitlearn" },
       { name: "Django", projects: [], logo: "django" },
+      { name: "Streamlit", projects: ["documind-ai"] },
+      { name: "PyMuPDF", projects: ["mock-interview"] },
+      { name: "pytest", projects: ["documind-ai"] },
     ],
   },
   {
@@ -176,7 +183,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "Regression", projects: [] },
       { name: "Classification", projects: [] },
       { name: "Clustering", projects: [] },
-      { name: "Model Evaluation", projects: ["incident-intelligence"] },
+      { name: "Model Evaluation", projects: [] },
     ],
   },
   {
@@ -185,11 +192,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       { name: "Microsoft Excel", projects: [] },
       { name: "Power BI", projects: ["airline"] },
-      { name: "Data Cleaning", projects: ["incident-intelligence"] },
-      { name: "Data Visualization", projects: ["incident-intelligence", "airline"] },
+      { name: "Data Cleaning", projects: [] },
+      { name: "Data Visualization", projects: ["airline"] },
       { name: "Statistical Analysis", projects: [] },
       { name: "Data Interpretation", projects: [] },
-      { name: "Dashboard Development", projects: ["incident-intelligence", "airline"] },
+      { name: "Dashboard Development", projects: ["airline"] },
     ],
   },
   {
@@ -200,7 +207,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: "SQL",
         detail: "DDL, DML, Joins, Subqueries, Aggregations, CTEs",
-        projects: ["incident-intelligence", "airline"],
+        projects: ["airline"],
       },
       { name: "Database Design", projects: ["airline"] },
       { name: "Query Optimization", projects: ["airline"] },
@@ -221,6 +228,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     label: "Generative AI",
     skills: [
       { name: "Generative AI Fundamentals", projects: ["mock-interview"] },
+      { name: "RAG", projects: ["documind-ai"] },
+      { name: "LLM-as-a-Judge", projects: ["documind-ai"] },
+      { name: "Embeddings", projects: ["documind-ai"] },
+      { name: "Hybrid Retrieval", projects: ["documind-ai"] },
       { name: "Prompt Engineering", projects: [] },
       { name: "LLM Concepts", projects: [] },
       { name: "AI-Assisted Data Analysis", projects: [] },
@@ -230,7 +241,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "developer-tools",
     label: "Developer Tools",
     skills: [
-      { name: "Git", projects: ["incident-intelligence"], logo: "git" },
+      { name: "Git", projects: [], logo: "git" },
       { name: "GitHub", projects: [], logo: "github" },
       { name: "VS Code", projects: [], logo: "vscode" },
       { name: "Jupyter Notebook", projects: [], logo: "jupyter" },
@@ -288,30 +299,28 @@ export const PROJECTS: Project[] = [
     url: null,
   },
   {
-    id: "incident-intelligence",
-    image: "/A_Incident.jpg",
-    imageAlt: "Dashboard image of the AI-Powered IT Incident Intelligence Platform project",
+    id: "documind-ai",
+    image: "/DocuMind_AI.png",
+    imageAlt: "Screenshot of the DocuMind AI app answering a question about uploaded PDFs, with source citations and LLM-as-a-Judge scores",
     number: "03",
-    title: "AI-Powered IT Incident Intelligence Platform",
+    title: "DocuMind AI – Intelligent Document Assistant with LLM-as-a-Judge Evaluation",
     kicker: "BDreamz Global Solutions Pvt Ltd · Data Scientist",
     source: "experience",
     description:
-      "Developed a Python-based incident analytics pipeline using Pandas and SQL to clean, process, and analyse IT incident data.",
+      "Built a RAG-based PDF question-answering application using Python, Streamlit, and Google Gemini, returning answers with source and page references.",
     features: [
-      "Built and evaluated machine learning models to predict incident resolution time and identify potential SLA risks.",
-      "Implemented a FastAPI backend to serve model predictions and process incident-related requests.",
-      "Designed an interactive Streamlit dashboard to visualise incident trends, prioritisation insights, and prediction results.",
-      "Applied model evaluation, explainability techniques, and automated testing to assess prediction reliability and improve maintainability.",
+      "Implemented hybrid retrieval with local FastEmbed embeddings (BGE-small), cosine similarity, BM25, and Reciprocal Rank Fusion.",
+      "Added a similarity threshold and grounding instructions to support refusal when document evidence is insufficient.",
+      "Integrated a separate Groq-hosted LLM judge to score faithfulness, relevance, completeness, and correctness; added offline pytest tests with mocked services.",
     ],
     tech: [
       { name: "Python", logo: "python" },
-      { name: "Pandas", logo: "pandas" },
-      { name: "Scikit-learn", logo: "scikitlearn" },
-      { name: "SQL" },
-      { name: "FastAPI", logo: "fastapi" },
       { name: "Streamlit" },
-      { name: "Git", logo: "git" },
-      { name: "Docker", logo: "docker" },
+      { name: "Google Gemini" },
+      { name: "FastEmbed" },
+      { name: "BM25" },
+      { name: "Groq" },
+      { name: "pytest" },
     ],
     url: null,
   },
@@ -324,19 +333,18 @@ export const EXPERIENCE: ExperienceItem[] = [
     id: "bdreamz",
     company: "BDreamz Global Solutions Pvt Ltd",
     role: "Data Scientist",
-    period: "May 2026 – Present",
-    start: "2026-05",
+    period: "", // dates intentionally not shown
+    start: "2026-07", // used only to order the timeline
     end: null,
-    projectTitle: "AI-Powered IT Incident Intelligence Platform",
-    projectId: "incident-intelligence",
+    projectTitle: "DocuMind AI – Intelligent Document Assistant with LLM-as-a-Judge Evaluation",
+    projectId: "documind-ai",
     bullets: [
-      "Developed a Python-based incident analytics pipeline using Pandas and SQL to clean, process, and analyse IT incident data.",
-      "Built and evaluated machine learning models to predict incident resolution time and identify potential SLA risks.",
-      "Implemented a FastAPI backend to serve model predictions and process incident-related requests.",
-      "Designed an interactive Streamlit dashboard to visualise incident trends, prioritisation insights, and prediction results.",
-      "Applied model evaluation, explainability techniques, and automated testing to assess prediction reliability and improve maintainability.",
+      "Built a RAG-based PDF question-answering application using Python, Streamlit, and Google Gemini, returning answers with source and page references.",
+      "Implemented hybrid retrieval with local FastEmbed embeddings (BGE-small), cosine similarity, BM25, and Reciprocal Rank Fusion.",
+      "Added a similarity threshold and grounding instructions to support refusal when document evidence is insufficient.",
+      "Integrated a separate Groq-hosted LLM judge to score faithfulness, relevance, completeness, and correctness; added offline pytest tests with mocked services.",
     ],
-    techStack: ["Python", "Pandas", "Scikit-learn", "SQL", "FastAPI", "Streamlit", "Git", "Docker"],
+    techStack: ["Python", "Streamlit", "Google Gemini", "FastEmbed", "BM25", "Groq", "pytest"],
   },
 ];
 
@@ -377,7 +385,14 @@ export const EDUCATION: EducationItem[] = [
 
 /* ───────────────────────── Certifications ───────────────────────── */
 
+const CREDLY = "https://www.credly.com/users/allan-raymond.d28fb277/badges";
+
 export const CERTIFICATIONS: Certification[] = [
+  { id: "genai-ibm", title: "Getting Started with Generative AI", issuer: "IBM SkillsBuild", date: "December 2026", url: CREDLY },
+  { id: "ai-fundamentals-cisco", title: "AI Fundamentals with IBM SkillsBuild", issuer: "Cisco Networking Academy in collaboration with IBM", date: "March 2026", url: CREDLY },
+  { id: "ai-fundamentals-ibm", title: "Artificial Intelligence Fundamentals", issuer: "IBM SkillsBuild", date: "March 2026", url: CREDLY },
+  { id: "agile-explorer", title: "Agile Explorer", issuer: "IBM SkillsBuild", date: "March 2026", url: CREDLY },
+  { id: "ux-design", title: "User Experience Design Fundamentals", issuer: "IBM SkillsBuild", url: CREDLY },
   { id: "data-analyst", title: "Data Analyst Certification", issuer: "Besant Technologies" },
   { id: "anthropic-courses", title: "Anthropic Courses Certification", issuer: "Anthropic" },
 ];
