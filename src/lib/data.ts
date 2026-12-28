@@ -138,7 +138,7 @@ export const PROFILE: Profile = {
   languages: ["Tamil", "English", "Hindi", "German"],
   github: "https://github.com/allanraymond2005-DS",
   linkedin: "https://www.linkedin.com/in/allanraymond26",
-  resumePath: "/Allan_Raymond_S_Resume.pdf",
+  resumePath: "/Allan_Raymond_Resume.pdf",
 };
 
 /* ───────────────────────── Navigation ───────────────────────── */
