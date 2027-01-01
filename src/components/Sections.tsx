@@ -27,7 +27,7 @@ function IdCard() {
   const lines = [
     `${PROFILE.role} at BDreamz Global Solutions Pvt Ltd`,
     "B.Tech CSE/Data Science · 7.0 CGPA",
-    "Projects: AI Mock Interview Platform, E-commerce Delivery & Review Analyzer, DocuMind AI",
+    "Projects: AI Mock Interview Platform, E-commerce Delivery & Review Analyzer, DocuMind AI, Airline Reservation System",
     "Certifications: Data Analyst (Besant Technologies), Anthropic Courses",
   ];
   return (
