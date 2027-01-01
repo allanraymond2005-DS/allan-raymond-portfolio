@@ -35,7 +35,7 @@ export interface NavItem {
   label: string;
 }
 
-export type ProjectId = "mock-interview" | "airline" | "documind-ai";
+export type ProjectId = "mock-interview" | "delivery-analyzer" | "documind-ai";
 
 export type SkillGroupId =
   | "languages-libraries"
@@ -82,8 +82,8 @@ export interface Project {
   /** Only set when a verified URL exists. None in the résumé. */
   url: string | null;
   /** Dashboard image in /public. */
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface ExperienceItem {
@@ -114,6 +114,8 @@ export interface Certification {
   id: string;
   title: string;
   issuer: string;
+  /** Extra line shown under the title. */
+  detail?: string;
   /** Month and year as shown on the badge/résumé; omitted when unknown. */
   date?: string;
   /** Credly profile link; omitted for certificates not issued through Credly. */
@@ -138,7 +140,7 @@ export const PROFILE: Profile = {
   languages: ["Tamil", "English", "Hindi", "German"],
   github: "https://github.com/allanraymond2005-DS",
   linkedin: "https://www.linkedin.com/in/allanraymond26",
-  resumePath: "/Allan_Raymond_Resume.pdf",
+  resumePath: "/Allan_Raymond_Data_Scientist_Resume.pdf",
 };
 
 /* ───────────────────────── Navigation ───────────────────────── */
@@ -159,12 +161,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "languages-libraries",
     label: "Languages & Libraries",
     skills: [
-      { name: "Python", projects: ["documind-ai"], logo: "python" },
+      { name: "Python", projects: ["documind-ai", "delivery-analyzer"], logo: "python" },
       { name: "Pandas", projects: [], logo: "pandas" },
       { name: "NumPy", projects: [], logo: "numpy" },
       { name: "Matplotlib", projects: [], logo: "matplotlib" },
       { name: "Seaborn", projects: [] },
-      { name: "Scikit-learn", projects: [], logo: "scikitlearn" },
+      { name: "Scikit-learn", projects: ["delivery-analyzer"], logo: "scikitlearn" },
       { name: "Django", projects: [], logo: "django" },
       { name: "Streamlit", projects: ["documind-ai"] },
       { name: "PyMuPDF", projects: ["mock-interview"] },
@@ -191,26 +193,26 @@ export const SKILL_GROUPS: SkillGroup[] = [
     label: "Data Analysis & Visualization",
     skills: [
       { name: "Microsoft Excel", projects: [] },
-      { name: "Power BI", projects: ["airline"] },
+      { name: "Power BI", projects: ["delivery-analyzer"] },
       { name: "Data Cleaning", projects: [] },
-      { name: "Data Visualization", projects: ["airline"] },
+      { name: "Data Visualization", projects: ["delivery-analyzer"] },
       { name: "Statistical Analysis", projects: [] },
       { name: "Data Interpretation", projects: [] },
-      { name: "Dashboard Development", projects: ["airline"] },
+      { name: "Dashboard Development", projects: ["delivery-analyzer"] },
     ],
   },
   {
     id: "database-sql",
     label: "Database & SQL",
     skills: [
-      { name: "MySQL", projects: ["airline"], logo: "mysql" },
+      { name: "MySQL", projects: [], logo: "mysql" },
       {
         name: "SQL",
         detail: "DDL, DML, Joins, Subqueries, Aggregations, CTEs",
-        projects: ["airline"],
+        projects: ["delivery-analyzer"],
       },
-      { name: "Database Design", projects: ["airline"] },
-      { name: "Query Optimization", projects: ["airline"] },
+      { name: "Database Design", projects: [] },
+      { name: "Query Optimization", projects: [] },
     ],
   },
   {
@@ -283,24 +285,29 @@ export const PROJECTS: Project[] = [
     url: null,
   },
   {
-    id: "airline",
-    image: "/Airline.jpg",
-    imageAlt: "Dashboard image of the Airline Reservation and Flight Management System project",
+    id: "delivery-analyzer",
+    image: "/Delivery.png",
+    imageAlt: "Delivery performance page of the Power BI dashboard for the E-commerce Delivery & Review Analyzer",
     number: "02",
-    title: "Airline Reservation & Flight Management System",
-    kicker: "MySQL · Database Design · Analytics",
+    title: "E-commerce Delivery & Review Analyzer",
+    kicker: "SQL · Python · Scikit-learn · Power BI",
     source: "projects",
     description:
-      "Designed a normalized (3NF) MySQL airline database with 10+ interconnected tables, using indexing, triggers, and transaction-safe booking procedures to maintain data integrity and optimize query performance.",
+      "Analyzed 96K delivered orders with SQL and Python, showing late orders averaged 2.27 stars vs. 4.29 on time; used an LLM to tag complaint reasons in 1,000 Portuguese reviews (63.3% accuracy on 199 hand-labelled reviews).",
     features: [
-      "Built window-function and CTE-based analytics for route profitability, load factor, and customer segmentation, visualized in a Power BI dashboard.",
+      "Built a Scikit-learn late-delivery model (1.8x lift in the riskiest 10% of newer, unseen orders), ranked sellers by problem orders, and presented delivery, complaint, and seller insights in a two-page Power BI dashboard.",
     ],
-    tech: [{ name: "MySQL", logo: "mysql" }, { name: "Power BI" }],
+    tech: [
+      { name: "Python", logo: "python" },
+      { name: "SQL" },
+      { name: "Scikit-learn", logo: "scikitlearn" },
+      { name: "Power BI" },
+    ],
     url: null,
   },
   {
     id: "documind-ai",
-    image: "/chat.png",
+    image: "/DocuMind_AI.png",
     imageAlt: "Screenshot of the DocuMind AI app answering a question about uploaded PDFs, with source citations and LLM-as-a-Judge scores",
     number: "03",
     title: "DocuMind AI – Intelligent Document Assistant with LLM-as-a-Judge Evaluation",
@@ -354,7 +361,7 @@ export const EDUCATION: EducationItem[] = [
   {
     id: "sslc",
     level: "SSLC (Class X)",
-    institution: "SBK Thyagarajan Memorial Matriculation School",
+    institution: "SBK KSS Thiyagarajan Memorial Matriculation School",
     location: "Aruppukottai",
     period: "2019 – 2020",
     start: 2019,
@@ -389,6 +396,7 @@ const CREDLY = "https://www.credly.com/users/allan-raymond.d28fb277/badges";
 
 export const CERTIFICATIONS: Certification[] = [
   { id: "genai-ibm", title: "Getting Started with Generative AI", issuer: "IBM SkillsBuild", date: "December 2026", url: CREDLY },
+  { id: "ms-learn-azure-ai", title: "42 Azure AI Training Modules", issuer: "Microsoft Learn", detail: "AI agents, GenAI, RAG, vision, speech, document AI", date: "March 2026" },
   { id: "ai-fundamentals-cisco", title: "AI Fundamentals with IBM SkillsBuild", issuer: "Cisco Networking Academy in collaboration with IBM", date: "March 2026", url: CREDLY },
   { id: "ai-fundamentals-ibm", title: "Artificial Intelligence Fundamentals", issuer: "IBM SkillsBuild", date: "March 2026", url: CREDLY },
   { id: "agile-explorer", title: "Agile Explorer", issuer: "IBM SkillsBuild", date: "March 2026", url: CREDLY },
