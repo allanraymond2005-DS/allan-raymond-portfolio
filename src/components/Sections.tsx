@@ -27,7 +27,7 @@ function IdCard() {
   const lines = [
     `${PROFILE.role} at BDreamz Global Solutions Pvt Ltd`,
     "B.Tech CSE/Data Science · 7.0 CGPA",
-    "Projects: AI Mock Interview Platform, Airline Reservation System, DocuMind AI",
+    "Projects: AI Mock Interview Platform, E-commerce Delivery & Review Analyzer, DocuMind AI",
     "Certifications: Data Analyst (Besant Technologies), Anthropic Courses",
   ];
   return (
@@ -138,7 +138,7 @@ export function Work() {
       <h2 className="h2 reveal">Things I&apos;ve <span className="em">built.</span></h2>
       <div className="acc">
         {PROJECTS.map((p, i) => (
-          <article key={p.id} className={`pn ${open === i ? "open" : ""}`} onMouseEnter={() => setOpen(i)}>
+          <article key={p.id} className={`pn ${open === i ? "open" : ""} ${p.image ? "" : "noimg"}`} onMouseEnter={() => setOpen(i)}>
             <button className="spine" aria-expanded={open === i} onClick={() => setOpen(i)} onFocus={() => setOpen(i)}>
               <span className="mono">{p.number}</span><span className="vt">{p.title}</span><span className="plus" aria-hidden>+</span>
             </button>
@@ -151,11 +151,13 @@ export function Work() {
                 <div className="chips">{p.tech.map((t) => <span key={t.name}><Logo slug={t.logo} />{t.name}</span>)}</div>
                 {p.url && <a className="btn pri" href={p.url}>View on GitHub</a>}
               </div>
-              <div className="miniwrap">
-                <div className="mini">
-                  <img src={p.image} alt={p.imageAlt} />
+              {p.image && (
+                <div className="miniwrap">
+                  <div className="mini">
+                    <img src={p.image} alt={p.imageAlt} />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </article>
         ))}
@@ -178,7 +180,7 @@ export function Certifications() {
           {CERTIFICATIONS.map((c, i) => (
             <li key={c.id} tabIndex={c.url ? undefined : 0} className="reveal">
               <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-              <span className="ct">{c.title}</span><span className="ci">{c.issuer}{c.date ? ` · ${c.date}` : ""}</span><span className="arr" aria-hidden>{c.url ? "↗" : "→"}</span>
+              <span className="ct">{c.title}{c.detail && <small className="cd">{c.detail}</small>}</span><span className="ci">{c.issuer}{c.date ? ` · ${c.date}` : ""}</span><span className="arr" aria-hidden>{c.url ? "↗" : "→"}</span>
               {c.url && <a className="cover" href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`${c.title} — view badge on Credly (opens in a new tab)`} />}
             </li>
           ))}
