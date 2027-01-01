@@ -28,7 +28,6 @@ function IdCard() {
     `${PROFILE.role} at BDreamz Global Solutions Pvt Ltd`,
     "B.Tech CSE/Data Science · 7.0 CGPA",
     "Projects: AI Mock Interview Platform, E-commerce Delivery & Review Analyzer, DocuMind AI, Airline Reservation System",
-    "Certifications: Data Analyst (Besant Technologies), Anthropic Courses",
   ];
   return (
     <div className="lanyard" ref={sw}>
@@ -44,6 +43,7 @@ function IdCard() {
         <span className="face back">
           <h3>What I am</h3>
           <ul>{lines.map((l) => <li key={l}>{l}</li>)}</ul>
+          <span className="bcerts"><b>Certifications</b><ul>{CERTIFICATIONS.map((c) => <li key={c.id}>{c.title}</li>)}</ul></span>
           <small>If found, say hello</small>
         </span>
       </button>
