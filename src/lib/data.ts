@@ -307,7 +307,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "documind-ai",
-    image: "/DocuMind_AI.png",
+    image: "/chat.png",
     imageAlt: "Screenshot of the DocuMind AI app answering a question about uploaded PDFs, with source citations and LLM-as-a-Judge scores",
     number: "03",
     title: "DocuMind AI – Intelligent Document Assistant with LLM-as-a-Judge Evaluation",
