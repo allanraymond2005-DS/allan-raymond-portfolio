@@ -35,7 +35,7 @@ export interface NavItem {
   label: string;
 }
 
-export type ProjectId = "mock-interview" | "delivery-analyzer" | "documind-ai";
+export type ProjectId = "mock-interview" | "delivery-analyzer" | "documind-ai" | "airline";
 
 export type SkillGroupId =
   | "languages-libraries"
@@ -193,26 +193,26 @@ export const SKILL_GROUPS: SkillGroup[] = [
     label: "Data Analysis & Visualization",
     skills: [
       { name: "Microsoft Excel", projects: [] },
-      { name: "Power BI", projects: ["delivery-analyzer"] },
+      { name: "Power BI", projects: ["delivery-analyzer", "airline"] },
       { name: "Data Cleaning", projects: [] },
-      { name: "Data Visualization", projects: ["delivery-analyzer"] },
+      { name: "Data Visualization", projects: ["delivery-analyzer", "airline"] },
       { name: "Statistical Analysis", projects: [] },
       { name: "Data Interpretation", projects: [] },
-      { name: "Dashboard Development", projects: ["delivery-analyzer"] },
+      { name: "Dashboard Development", projects: ["delivery-analyzer", "airline"] },
     ],
   },
   {
     id: "database-sql",
     label: "Database & SQL",
     skills: [
-      { name: "MySQL", projects: [], logo: "mysql" },
+      { name: "MySQL", projects: ["airline"], logo: "mysql" },
       {
         name: "SQL",
         detail: "DDL, DML, Joins, Subqueries, Aggregations, CTEs",
-        projects: ["delivery-analyzer"],
+        projects: ["delivery-analyzer", "airline"],
       },
-      { name: "Database Design", projects: [] },
-      { name: "Query Optimization", projects: [] },
+      { name: "Database Design", projects: ["airline"] },
+      { name: "Query Optimization", projects: ["airline"] },
     ],
   },
   {
@@ -329,6 +329,22 @@ export const PROJECTS: Project[] = [
       { name: "Groq" },
       { name: "pytest" },
     ],
+    url: null,
+  },
+  {
+    id: "airline",
+    image: "/Airline.jpg",
+    imageAlt: "Dashboard image of the Airline Reservation and Flight Management System project",
+    number: "04",
+    title: "Airline Reservation & Flight Management System",
+    kicker: "MySQL · Database Design · Analytics",
+    source: "projects",
+    description:
+      "Designed a normalized (3NF) MySQL airline database with 10+ interconnected tables, using indexing, triggers, and transaction-safe booking procedures to maintain data integrity and optimize query performance.",
+    features: [
+      "Built window-function and CTE-based analytics for route profitability, load factor, and customer segmentation, visualized in a Power BI dashboard.",
+    ],
+    tech: [{ name: "MySQL", logo: "mysql" }, { name: "Power BI" }],
     url: null,
   },
 ];
