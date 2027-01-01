@@ -61,7 +61,7 @@ h1,h2,h3{line-height:1;letter-spacing:-.03em;font-weight:700}
 .clip{width:22px;height:18px;background:linear-gradient(#bbb,#777);border-radius:3px;margin-bottom:-4px;z-index:2}
 .card3d{position:relative;width:300px;height:404px;perspective:1200px;display:block;border-radius:24px}
 .face{position:absolute;inset:0;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 24px 48px -20px rgba(0,0,0,.25);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .8s var(--ease);display:flex;flex-direction:column;align-items:center;overflow:hidden;padding-bottom:16px}
-.front{transform:rotateY(0)}.back{transform:rotateY(180deg);padding:28px 24px;align-items:flex-start;gap:14px}
+.front{transform:rotateY(0)}.back{transform:rotateY(180deg);padding:22px 22px 16px;align-items:flex-start;gap:8px}
 .card3d.flip .front{transform:rotateY(-180deg)}.card3d.flip .back{transform:rotateY(0)}
 @media (hover:hover){.card3d:hover .front{transform:rotateY(-180deg)}.card3d:hover .back{transform:rotateY(0)}}
 .band{align-self:stretch;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-align:center;padding:12px;margin-bottom:18px}
@@ -69,7 +69,7 @@ h1,h2,h3{line-height:1;letter-spacing:-.03em;font-weight:700}
 .front strong{margin-top:14px;font-size:20px;letter-spacing:-.02em}.front em{font-family:var(--serif);color:var(--mute);font-size:18px}
 .barcode{margin-top:auto;width:160px;height:28px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px)}
 .holo{position:absolute;right:16px;bottom:16px;width:38px;height:38px;border-radius:50%;background:conic-gradient(#ddd,#888,#eee,#999,#ddd);opacity:.8}
-.back h3{font-size:26px}.back ul{display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.35;color:var(--ink-2)}.back small{margin-top:auto;font-family:var(--serif);font-style:italic;color:var(--mute)}
+.back h3{font-size:26px}.back ul{display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.3;color:var(--ink-2)}.bcerts{display:block;width:100%}.bcerts b{display:block;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}.back .bcerts ul{gap:2px;font-size:11px;line-height:1.3}.back small{margin-top:auto;font-family:var(--serif);font-style:italic;color:var(--mute)}
 /* skills */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .filters button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;transition:background .3s,color .3s}
